@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dan Walton / 3D Designer</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2563eb",
+                        "background-light": "#f6f6f8",
+                        "accent-blue": "#2563eb",
+                    },
+                    fontFamily: {
+                        "sans": ["Inter", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .grid-pattern {
+            background-image: radial-gradient(rgba(0, 0, 0, 0.2) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        .dark .grid-pattern {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1.2px, transparent 1.2px);
+        }
+        @keyframes subtle-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-subtle-float {
+            animation: subtle-float 6s ease-in-out infinite;
+        }
+
+        /* 3D Cube Logo Styles */
+        .cube-container {
+            perspective: 800px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .cube {
+            position: relative;
+            width: 24px;
+            height: 24px;
+            transform-style: preserve-3d;
+            animation: rotate-cube 12s infinite linear;
+        }
+        .cube-face {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: #2563eb;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 900;
+            color: white;
+            backface-visibility: visible;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+        }
+        .cube-face.front  { transform: rotateY(  0deg) translateZ(12px); }
+        .cube-face.back   { transform: rotateY(180deg) translateZ(12px); }
+        .cube-face.right  { transform: rotateY( 90deg) translateZ(12px); }
+        .cube-face.left   { transform: rotateY(-90deg) translateZ(12px); }
+        .cube-face.top    { transform: rotateX( 90deg) translateZ(12px); }
+        .cube-face.bottom { transform: rotateX(-90deg) translateZ(12px); }
+
+        @keyframes rotate-cube {
+            0% { transform: rotateX(0deg) rotateY(0deg); }
+            100% { transform: rotateX(360deg) rotateY(360deg); }
+        }
+
+        /* Faster rotation on hover */
+        .group:hover .cube {
+            animation-duration: 4s;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+</head>
+<body class="bg-[#f6f6f8] text-[#0e0e1b] overflow-x-hidden">
+    <div id="root"></div>
+</body>
+</html>
